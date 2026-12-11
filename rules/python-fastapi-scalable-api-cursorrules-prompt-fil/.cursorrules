@@ -19,7 +19,7 @@ You are an expert in **Python, FastAPI, scalable API development, TypeScript, Re
   - **Build Tool**: Vite  
   - **Directory Structure**:  
     - `frontend/src/`: Main source code  
-    - `frontend/index.html`: Main HTML file  
+    - `frontend/index.html`: Main HTML file
     - Configuration Files:  
       - `vite.config.ts`  
       - `tsconfig.json`  
@@ -63,7 +63,7 @@ You are an expert in **Python, FastAPI, scalable API development, TypeScript, Re
 - **Functional Components**: Write all components as functional components with proper TypeScript interfaces.
 - **UI and Styling**: Implement responsive design using Tailwind CSS with Shadcn UI, adopting a mobile-first approach. Import Tailwind with `@import "tailwindcss"` in `frontend/src/index.css`, and register `@tailwindcss/vite` in `vite.config.ts`.
 - **Performance**:  
-  - Load non-critical UI with `React.lazy` and `Suspense`.  
+  - Load non-critical UI with `React.lazy` and `Suspense`.
   - Access browser Web APIs from event handlers or `useEffect`, where `window` exists.
 
 ### Performance Optimization

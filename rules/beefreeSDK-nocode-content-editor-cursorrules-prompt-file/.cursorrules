@@ -337,7 +337,7 @@ Guidelines and best practices for building applications with [Beefree SDK](https
     onError: function (errorMessage) {
       console.error("Beefree SDK error:", errorMessage);
       // Display user-friendly error message
-      document.getElementById('beefree-sdk-container').innerHTML = 
+      document.getElementById('beefree-sdk-container').innerHTML =
         '<div class="error">Error loading Beefree SDK: ' + errorMessage.message + '</div>';
     }
   };
@@ -422,7 +422,7 @@ Customize the Beefree SDK appearance with:
   };
   ```
 ### Other Customizations
-Reference the official [Beefree SDK technical documentation](https://docs.beefree.io/beefree-sdk) for a comprehensive reference of possible customizations.  
+Reference the official [Beefree SDK technical documentation](https://docs.beefree.io/beefree-sdk) for a comprehensive reference of possible customizations.
 
 ## Best Practices
 

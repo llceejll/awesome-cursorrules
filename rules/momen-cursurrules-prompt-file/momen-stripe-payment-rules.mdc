@@ -19,7 +19,7 @@ Bind the Secret key first, then select Generate and bind next to Endpoint secret
 
 Under Payment products, select Element. Under Client management, select the web app client. Under Payment result handling, bind an Actionflow to On payment, On refund, On subscription status change, and On recurring billing. One-time payments need only the first two. Refund is not granted by default; grant it only to trusted administrator roles. Publish the configuration before it takes effect in production.
 
-Momen updates the system tables before it runs the bound Actionflow. A repeated notification for the same status does not run the Actionflow again. The Actionflow runs as an administrator. If it fails, Momen does not retry it.
+Momen updates the system tables before it runs the bound Actionflow. A repeated notification for the same status does not run the Actionflow again. The Actionflow runs as an administrator. If it fails, investigate the run logs. Momen does not retry it.
 
 ## One-time payment
 
@@ -35,7 +35,7 @@ Create the order in the bound order table before the payment action. Set Payment
 
 On success of the payment action means only that the frontend call returned. Actions that modify data cannot be added there. No payment event runs when a payment is canceled or fails. When the payment succeeds, the payment record changes to `SUCCESSFUL` and Momen runs On payment.
 
-On payment, add an Integer input and bind it to Payment callback → Payment → id. Query `payment_record` where `id` equals that input. Before granting access, check that `grand_total_value` equals the order amount and `currency` equals the order currency. Stripe stores `grand_total_value` in the smallest currency unit. Then update the order. Show the result by querying the order or `payment_record`. Use a subscription query to refresh that status.
+On payment, add an Integer input and bind it to Payment callback → Payment → id. Query `payment_record` by that input, then query its linked order. Before granting access, compare the order's stored amount and currency with Order paid amount, the total of all successful payment records linked to the order. Compare amounts in the same currency and smallest unit. Use an order status check or unique constraint so fulfillment can happen only once. Show the resulting status by querying the order or `payment_record`, and use a subscription query to refresh it. See the [Momen Payment Overview](https://docs.momen.app/docs/actions/guide/payment/payment_overview/#validate-order-amounts).
 
 ## Recurring payment
 

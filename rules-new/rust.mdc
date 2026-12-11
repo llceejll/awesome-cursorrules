@@ -30,10 +30,10 @@ globs: programs/**/*.rs, src/**/*.rs, tests/**/*.ts
 ## Testing
 - Write tests in TypeScript using Anchor’s Mocha + Chai setup (`tests/*.ts`)
 - Use `anchor.workspace.MyProgram` to load deployed contracts
-- Use `provider.simulate()` to inspect failed txs
+- Read program logs from the `logs` field returned by `provider.simulate()`. When a simulation fails during execution, read `simulationResponse.logs` from the error.
 - Spin up a local validator (`anchor test`) and reset between tests
 - Airdrop SOL to wallets with `provider.connection.requestAirdrop(...)`
-- Validate program logs using `tx.meta.logMessages`
+- For a confirmed transaction fetched with `provider.connection.getTransaction()`, read logs from `tx.meta?.logMessages`.
 
 ## Solana SDK (Manual)
 - Use `solana_program` crate when not using Anchor (bare-metal programs)
