@@ -35,7 +35,7 @@ Create the order in the bound order table before the payment action. Set Payment
 
 On success of the payment action means only that the frontend call returned. Actions that modify data cannot be added there. No payment event runs when a payment is canceled or fails. When the payment succeeds, the payment record changes to `SUCCESSFUL` and Momen runs On payment.
 
-On payment, add an Integer input and bind it to Payment callback → Payment → id. Query `payment_record` where `id` equals that input. Before granting access, check that `grand_total_value` equals the order amount and `currency` equals the order currency. Stripe stores `grand_total_value` in the smallest currency unit. Then update the order. Show the result by querying the order or `payment_record`. Use a subscription query to refresh that status.
+On payment, add an Integer input and bind it to Payment callback → Payment → id. Query `payment_record` where `id` equals that input. Before granting access, check that `currency` equals the order currency and `grand_total_value` equals the order amount in the smallest currency unit. Convert the order amount to that unit first if the order stores it in a different unit. Then update the order. Show the result by querying the order or `payment_record`. Use a subscription query to refresh that status.
 
 ## Recurring payment
 

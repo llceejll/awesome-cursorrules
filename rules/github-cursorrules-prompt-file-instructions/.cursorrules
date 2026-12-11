@@ -203,16 +203,18 @@ Example:
 
 Before:
 
-def calculate_product_discount(product_price):  
-  discount_amount = 0  
-  if product_price > 100:  
-    discount_amount = product_price * 0.1  
-  elif product_price > 50:  
-    discount_amount = product_price * 0.05  
-  else:  
-    discount_amount = 0  
-  final_product_price = product_price - discount_amount  
+```python
+def calculate_product_discount(product_price):
+  discount_amount = 0
+  if product_price > 100:
+    discount_amount = product_price * 0.1
+  elif product_price > 50:
+    discount_amount = product_price * 0.05
+  else:
+    discount_amount = 0
+  final_product_price = product_price - discount_amount
   return final_product_price
+```
 
 We can clean this code up by separating the nested if/else condition that calculates discount logic into another function called get_discount_rate and then calling the get_discount_rate in the calculate_product_discount function. This makes it easier to read at a glance. The get_discount_rate is now isolated and can be reused by other functions in the codebase. It’s also easier to change, test, and debug it without affecting the calculate_discount function.
 

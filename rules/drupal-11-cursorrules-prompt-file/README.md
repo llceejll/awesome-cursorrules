@@ -19,7 +19,7 @@ The goal of this project is to enable a consistent, secure, and efficient develo
 1. **Copy the Rule File:**  
    In the Drupal 11 project (the directory that contains `composer.json`), run `New Cursor Rule` from the command palette. Cursor saves an `.mdc` file under `.cursor/rules`. Copy this folder's `.cursorrules` contents into that file. If the copied text has no frontmatter, set the rule type to Always Apply.
 
-2. **Enable in Cursor:**  
+2. **Enable in Cursor:**\
    Cursor loads project rules from `.cursor/rules`. Confirm the new rule is listed under Customize → Rules. [Cursor's rules help](https://cursor.com/help/customization/rules) marks a root `.cursorrules` file as legacy.
 
 3. **Commit the Changes:**  

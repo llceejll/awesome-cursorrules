@@ -54,12 +54,11 @@ further defined and clarified by project maintainers.
 
 ## Enforcement
 
-Instances of abusive, harassing, or otherwise unacceptable behavior may be
-reported by opening an issue at https://github.com/llceejll/awesome-cursorrules/issues. All
-complaints will be reviewed and investigated and will result in a response that
-is deemed necessary and appropriate to the circumstances. The project team is
-obligated to maintain confidentiality with regard to the reporter of an incident.
-Further details of specific enforcement policies may be posted separately.
+Report abusive, harassing, or otherwise unacceptable behavior on GitHub privately
+to GitHub Support. Use the contact form linked in [GitHub's abuse reporting
+guide][reporting]. Keep identifying details and incident reports out of public
+issues and pull requests. The project team will keep reporters' identities
+confidential when it receives a report.
 
 Project maintainers who do not follow or enforce the Code of Conduct in good
 faith may face temporary or permanent repercussions as determined by other
@@ -72,3 +71,4 @@ available at [https://contributor-covenant.org/version/1/4][version]
 
 [homepage]: https://contributor-covenant.org
 [version]: https://contributor-covenant.org/version/1/4/
+[reporting]: https://docs.github.com/en/communities/maintaining-your-safety-on-github/reporting-abuse-or-spam

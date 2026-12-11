@@ -139,4 +139,4 @@ describe('getForecast', () => {
     await expect(getForecast('Tokyo')).rejects.toThrow('Failed to get forecast: Service unavailable');
   });
 });
-``` 
+```

@@ -190,7 +190,7 @@ else:
 
 ### Random
 - Call `random.seed()` before any other `random` function in the transaction. Calling it again reseeds the sequence
-- The seed is built from `chain_id`, `block_num`, `block_hash`, and `__input_hash`. An optional argument is a literal extra salt
+- The seed is built from `chain_id`, `block_num`, `block_hash`, and `__input_hash`. Pass an optional argument to add a salt
 - `random.randint(a, b)` returns an integer from `a` through `b` inclusive
 
 ### Datetime
@@ -235,7 +235,7 @@ sha256_result = hashlib.sha256_hex("68656c6c6f")
 - Use Python's unittest framework
 - Client available via `from contracting.local import ContractingClient`
 - Submit a contract function with `client.submit`, then call it through `client.get_contract_proxy`
-- Flush client before and after each test
+- Give each test its own temporary `storage_home` and close the client before removing that directory
 
 ### Setting Test Environment
 - Override block time by passing `environment={"now": Datetime(...)}`. Import `Datetime` from `xian_runtime_types.time`
@@ -258,7 +258,7 @@ result = self.some_contract.some_fn(some_arg=some_value, signer="some_signer")
 
 ### Defining Events
 - Use `LogEvent` to define events at module scope
-- Pass `event` for the event name and `params` for the field map. The compiler supplies `contract` and `name`. Each field is a dictionary with `type` and optional `idx`. `type` is one allowed type or a tuple of them. Allowed types are `str`, `int`, `float`, `bool`, `decimal`, `set`, and `frozenset`. At most three fields may be indexed
+- Pass `event` for the event name and `params` for the field map. The compiler supplies `contract` and `name`. Each field accepts a dictionary with `type` and optional `idx`. For an unindexed field, use a bare type or tuple of types as shorthand. Allowed types are `str`, `int`, `float`, `bool`, `decimal`, `set`, and `frozenset`. At most three fields may be indexed
 
 ```python
 TransferEvent = LogEvent(
@@ -334,21 +334,21 @@ assert events[0]["data_indexed"]["to"] == "recipient"
 ### Test Structure
 - Use Python's unittest framework for structured testing
 - Create a proper test class that inherits from `unittest.TestCase`
-- Implement `setUp` and `tearDown` methods to isolate tests
-- In setUp, flush the client, submit the contract, and load it with get_contract_proxy
+- In `setUp`, create a client with a temporary storage directory, submit the contract, and load it with `get_contract_proxy`
+- Register both the directory and the client with `enterContext` so the client closes before the directory is removed, even if setup fails
 
 ```python
+import unittest
+from tempfile import TemporaryDirectory
+
 from contracting.local import ContractingClient
 
 class TestMyContract(unittest.TestCase):
     def setUp(self):
-        self.client = ContractingClient()
-        self.client.flush()
+        storage_home = self.enterContext(TemporaryDirectory())
+        self.client = self.enterContext(ContractingClient(storage_home=storage_home))
         self.client.submit(my_contract, name="con_my_contract")
         self.contract = self.client.get_contract_proxy("con_my_contract")
-
-    def tearDown(self):
-        self.client.flush()
 ```
 
 ### Test Organization
@@ -384,37 +384,9 @@ def test_change_metadata_unauthorized(self):
 ```
 
 #### 2. Replay Attack Protection
-- Test that transaction signatures cannot be reused
-- Verify nonce mechanisms or one-time-use permits
-
-```python
-def test_permit_double_spending(self):
-    # GIVEN a permit already used once
-    deadline = "2024-01-01 00:00:00"
-    signature = "ab" * 64
-    self.contract.permit(
-        token_contract="con_token",
-        owner="alice",
-        spender="bob",
-        value=100,
-        deadline=deadline,
-        nonce=0,
-        signature=signature,
-    )
-
-    # WHEN the same nonce is submitted again
-    # THEN it should fail
-    with self.assertRaises(Exception):
-        self.contract.permit(
-            token_contract="con_token",
-            owner="alice",
-            spender="bob",
-            value=100,
-            deadline=deadline,
-            nonce=0,
-            signature=signature,
-        )
-```
+- Use a test wallet and its public key as the permit owner. Choose an unused permit nonce and a deadline after the local test clock. Keep both calls before that deadline.
+- Sign the exact permit message expected by the authorizer with the test wallet. Submit the permit and assert that it granted the expected allowance.
+- Call the authorizer again with the same permit arguments and signature. Assert that it rejects the used permit nonce and leaves the allowance unchanged.
 
 #### 3. Time-Based Vulnerabilities
 - Test behavior around time boundaries (begin/end dates)

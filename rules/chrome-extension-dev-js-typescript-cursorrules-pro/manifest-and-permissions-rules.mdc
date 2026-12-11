@@ -2,6 +2,6 @@
 description: Rules for configuring the extension manifest and handling permissions securely.
 globs: "**/manifest.json"
 ---
-- Use Manifest V3. The Chrome Web Store removed remaining Manifest V2 extensions on August 31, 2026 and no longer accepts them. Existing installs still run on Chrome 138 and earlier, but they cannot be updated or reinstalled. Manifest V2 extensions do not run on Chrome 139 and later.
+- Use Manifest V3. The Chrome Web Store removed its remaining Manifest V2 extensions on August 31, 2026, ending updates and reinstalls through the store. Chrome 138 was the last version to support Manifest V2 through the enterprise `ExtensionManifestV2Availability` policy. Chrome 139 removed that policy and Manifest V2 support.
 - Follow the principle of least privilege for permissions
 - Implement optional permissions where possible

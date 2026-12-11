@@ -198,4 +198,4 @@ test.describe('Shopping Cart Integration', () => {
     await expect(page.locator('[data-testid="cart-count"]')).toContainText('0');
   });
 });
-``` 
+```

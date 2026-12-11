@@ -204,4 +204,4 @@ describe('Shopping Cart Integration', () => {
     cy.get('[data-testid="cart-count"]').should('contain', '0');
   });
 });
-``` 
+```

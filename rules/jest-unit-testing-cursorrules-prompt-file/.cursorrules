@@ -121,4 +121,4 @@ describe('getUserData', () => {
     await expect(getUserData(1)).rejects.toThrow('Failed to fetch user: Network error');
   });
 });
-``` 
+```

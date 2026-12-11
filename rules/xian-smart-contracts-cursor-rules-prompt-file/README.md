@@ -25,7 +25,7 @@ Xian is a modern blockchain platform that enables developers to write smart cont
 To start developing on Xian:
 
 1. Set up a development environment with Python 3.14
-2. Install the contract runtime, linter, and testing client with `uv add xian-tech-contracting`. Imports use `contracting`
+2. Install the versions used by these rules with `uv add 'xian-tech-contracting==1.1.3' 'xian-tech-compiler-core==0.2.0'`. Imports use `contracting`. Contracting 1.1.3 calls a compiler API that changed in compiler-core 0.2.1
 3. Create your first smart contract using the provided [templates](https://github.com/xian-technology/xian-contracts)
 4. Test your contract with `ContractingClient` from `contracting.local`
 5. Deploy reviewed source to the Xian network
